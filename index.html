@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0E8A82">
+<script src="fpair-preferences.js"></script>
 <title>Bienvenido a FPAIR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,27 +67,55 @@ details{font-size:13px;line-height:1.6;color:#44666a;margin-top:12px}
 summary{font-weight:700;cursor:pointer}
 @media(max-width:560px){.top{padding:24px 18px 19px}.account{margin:0 16px 16px;padding:13px}.actions{padding:16px}.logo-orbit{zoom:.83}.shell{min-height:100svh}dialog{padding:20px}.pair>*{flex-basis:118px}}
 @media(max-height:740px){.logo-orbit{zoom:.69;margin-bottom:12px}.top{padding-top:18px;padding-bottom:16px}.tag{margin-top:12px}}
+.prefs{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:17px 20px 0}
+.pick{display:flex;align-items:center;position:relative;min-width:0;margin:0}
+.pick svg{width:17px;height:17px;position:absolute;left:12px;pointer-events:none;stroke:#08766f;fill:none;stroke-width:1.7}
+.pick select{min-width:0;max-width:100%;padding:9px 7px 9px 34px;border:1px solid #bddeda;border-radius:25px;background:#ffffffde;color:#184c50;cursor:pointer;font:600 13px Inter,Arial,sans-serif;min-height:42px}
+.top{padding-top:14px}
+#spanish{margin:0 20px 15px;text-align:center;font-size:12px}
+#spanish:empty,#notice:empty{display:none}
+#notice{margin-top:8px;font-size:13px}
+.enter{text-transform:uppercase}
+.dark{--text:#ecfaf8;--muted:#b8d5d6;--line:#31505a;--primary:#53dec8;background:#081921}
+.dark body{background:radial-gradient(ellipse at 50% 0%,#174951 0%,transparent 57%),linear-gradient(#0c2733,#06141e)}
+.dark .shell,.dark dialog{background:#0c232e;border-color:#30616a;color:var(--text)}
+.dark .account,.dark .pick select,.dark .actions,.dark input{background:#102f3b;border-color:#345762;color:var(--text)}
+.dark p,.dark .account p,.dark details{color:var(--muted)}
+.dark .logo-ring{background:#f3fcfc;border-color:#58cbbc}
+.dark .logo-orbit:before,.dark .logo-orbit:after{border-color:#4db9ae78}
+.dark a,.dark .control,.dark #close{background:#193e4a;border-color:#37616c;color:#e2fcf7}
+.dark .link,.dark .dhead{color:#79ecda}
+.dark .pick svg{stroke:#79ecda}
+.dark .fill,.dark .enter{background:#57deca;color:#052b32;border-color:#57deca}
+.dark #note:not(:empty){background:#163f48;color:#c8f8f3}
+.dark #note.bad:not(:empty){background:#493226;color:#ffe2ce}
+.dark :focus-visible{outline-color:#95fff0}
+@media(max-width:400px){.prefs{padding:12px 10px 0;gap:5px;justify-content:center}.pick select{font-size:12px;padding-left:28px}.pick svg{left:8px;width:15px}}
 </style>
 </head>
 <body>
 <main class="shell">
+<div class="prefs">
+<label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Idioma"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt">Português</option><option value="fr" lang="fr">Français</option><option value="ht" lang="ht">Kreyòl ayisyen</option></select></label>
+<label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.5 11Z"/></svg><select id="theme" aria-label="Apariencia"><option value="system" id="auto">Automático</option><option value="light" id="light">Claro</option><option value="dark" id="dark">Nocturno</option></select></label>
+</div>
 <section class="top">
-<div class="logo-orbit" aria-label="Logo FPAIR en movimiento">
+<div class="logo-orbit" aria-hidden="true">
   <span class="orbit-dot"></span>
   <div class="logo-ring">
     <img src="assets/images/logo/fpair-logo.png" alt="FPAIR Función Pulmonar" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <span class="fallback">FPAIR</span>
   </div>
 </div>
-<h1>Bienvenido</h1>
-<p>Respira con tranquilidad. Aprende, practica y comprende tus exámenes de función pulmonar antes de llegar al laboratorio.</p>
-<p>FPAIR reúne preparación, entrenamiento guiado e información educativa para adultos, niños y familias.</p>
-<div class="tag">Educación respiratoria · Adultos · Pediatría</div>
+<h1 id="title">Bienvenido</h1>
+<p id="intro">Respira con tranquilidad. Aprende, practica y comprende tus exámenes de función pulmonar antes de llegar al laboratorio.</p>
+<p id="about">FPAIR reúne preparación, entrenamiento guiado e información educativa para adultos, niños y familias.</p>
+<div class="tag" id="tag">Educación respiratoria · Adultos · Pediatría</div>
 </section>
-<section class="account" aria-label="Cuenta FPAIR">
+<section class="account" aria-label="FPAIR">
   <div id="guest">
-    <strong>Mi cuenta FPAIR</strong>
-    <p>El registro es opcional. Las guías siguen siendo gratuitas.</p>
+    <strong id="account">Mi cuenta FPAIR</strong>
+    <p id="free">El registro es opcional. Las guías siguen siendo gratuitas.</p>
     <div class="pair">
       <button class="control fill" id="join">Crear cuenta</button>
       <button class="control" id="login">Iniciar sesión</button>
@@ -101,21 +130,21 @@ summary{font-weight:700;cursor:pointer}
   <noscript>Activa JavaScript para registrarte. También puedes entrar sin cuenta.</noscript>
 </section>
 <div class="actions">
-<a href="app.html#fpair/home">Ir directo a FPAIR</a>
-<a class="enter" href="orientacion.html">¿QUÉ NECESITO HOY? →</a>
+<a id="direct" href="app.html#fpair/home">Ir directo a FPAIR</a>
+<a id="orient" class="enter" href="orientacion.html">¿QUÉ NECESITO HOY? →</a>
 </div>
-</main>
+<p id="spanish"></p></main>
 <dialog id="access" aria-labelledby="heading" aria-describedby="description">
-  <div class="dhead">FPAIR &nbsp; / &nbsp; MI CUENTA<button type="button" id="close" aria-label="Cerrar">×</button></div>
+  <div class="dhead"><span id="dialogTitle">FPAIR</span><button type="button" id="close" aria-label="Cerrar">×</button></div>
   <h2 id="heading">Crear cuenta</h2>
   <p id="description"></p>
   <form id="emailForm">
-    <label for="email">Correo electrónico</label>
-    <input id="email" type="email" required maxlength="254" placeholder="nombre@ejemplo.cl" autocomplete="email" autocapitalize="none" spellcheck="false">
+    <label id="mailLabel" for="email">Correo electrónico</label>
+    <input id="email" type="email" required maxlength="254" placeholder="name@example.com" autocomplete="email" autocapitalize="none" spellcheck="false">
     <button class="control fill" id="send">Enviar código</button>
   </form>
   <form id="codeForm" hidden>
-    <label for="pin">Código del correo</label>
+    <label id="pinLabel" for="pin">Código del correo</label>
     <input id="pin" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,10}" maxlength="10" title="Escribe el código numérico que recibiste">
     <button class="control fill" id="verify">Verificar y entrar</button>
     <div class="pair">
@@ -125,9 +154,256 @@ summary{font-weight:700;cursor:pointer}
   </form>
   <div id="note" role="status" aria-live="polite"></div>
   <button class="link" id="switch"></button>
-  <details><summary>¿Cómo se usa mi correo?</summary>FPAIR utiliza Supabase para gestionar tu cuenta y verificar el acceso por correo. La sesión se conserva en esta pestaña. En equipos compartidos, cierra sesión al terminar. Para registrarte solo necesitas un correo propio. No incluyas información de salud.</details>
+  <details><summary id="privacy">¿Cómo se usa mi correo?</summary><span id="policy">FPAIR utiliza Supabase para gestionar tu cuenta y verificar el acceso por correo. La sesión se conserva en esta pestaña. En equipos compartidos, cierra sesión al terminar. Para registrarte solo necesitas un correo propio. No incluyas información de salud.</span></details>
 </dialog>
 <script>
+const messages={
+ "es": {
+  "lang": "Idioma",
+  "theme": "Apariencia",
+  "auto": "Automático",
+  "light": "Claro",
+  "dark": "Nocturno",
+  "welcome": "Bienvenido",
+  "intro": "Respira con tranquilidad. Aprende, practica y comprende tus exámenes de función pulmonar antes de llegar al laboratorio.",
+  "about": "FPAIR reúne preparación, entrenamiento guiado e información educativa para adultos, niños y familias.",
+  "tag": "Educación respiratoria · Adultos · Pediatría",
+  "account": "Mi cuenta FPAIR",
+  "free": "El registro es opcional. Las guías siguen siendo gratuitas.",
+  "join": "Crear cuenta",
+  "login": "Iniciar sesión",
+  "logout": "Cerrar sesión",
+  "signed": "Sesión iniciada",
+  "direct": "Ir directo a FPAIR",
+  "orient": "¿Qué necesito hoy? →",
+  "spanish": "",
+  "close": "Cerrar",
+  "email": "Correo electrónico",
+  "send": "Enviar código",
+  "pin": "Código del correo",
+  "verify": "Verificar y entrar",
+  "change": "Cambiar correo",
+  "resend": "Reenviar código",
+  "privacy": "¿Cómo se usa mi correo?",
+  "policy": "Usamos Supabase para verificar tu correo y gestionar tu cuenta. La sesión se conserva en esta pestaña. Ciérrala al terminar en equipos compartidos. No ingreses datos de salud.",
+  "wait": "Reenviar en {s} s",
+  "sending": "Enviando…",
+  "busy": "Un momento…",
+  "signup": "Regístrate gratis con tu correo. Te enviaremos un código para verificarlo.",
+  "signin": "Usa el correo de tu cuenta para recibir un código de acceso.",
+  "existing": "Ya tengo cuenta · Iniciar sesión",
+  "new": "Soy nuevo · Crear cuenta",
+  "pending": "Registro pendiente de activación. Puedes entrar a FPAIR sin cuenta.",
+  "limit": "Espera un momento antes de solicitar otro código.",
+  "invalid": "El código no es válido o ya venció. Revísalo o pide otro.",
+  "failed": "No se pudo enviar el código. Revisa el correo y la opción de acceso.",
+  "offline": "No pudimos conectar con el servicio de cuentas. Inténtalo más tarde.",
+  "check": "Revisa tu correo",
+  "sent": "Ingresa el código enviado a {email}. Revisa también la carpeta de spam.",
+  "latest": "Usa el código más reciente.",
+  "success": "Correo verificado. Ya puedes entrar a FPAIR.",
+  "bye": "Sesión cerrada.",
+  "logoutFail": "No se pudo confirmar el cierre. Cierra esta pestaña si compartes el equipo.",
+  "restore": "No se pudo recuperar tu sesión. Vuelve a iniciar sesión.",
+  "sync": "Preferencias guardadas solo en este dispositivo."
+ },
+ "en": {
+  "lang": "Language",
+  "theme": "Appearance",
+  "auto": "Automatic",
+  "light": "Light",
+  "dark": "Dark",
+  "welcome": "Welcome",
+  "intro": "Breathe easy. Learn about your lung function tests and practice before you arrive at the lab.",
+  "about": "FPAIR offers preparation guides, step-by-step practice and information for adults, children and families.",
+  "tag": "Lung health education · Adults and children",
+  "account": "My FPAIR account",
+  "free": "An account is optional. The guides are free.",
+  "join": "Create account",
+  "login": "Sign in",
+  "logout": "Sign out",
+  "signed": "Signed in",
+  "direct": "Go to FPAIR",
+  "orient": "What do I need today? →",
+  "spanish": "The guides and next screens are currently in Spanish.",
+  "close": "Close",
+  "email": "Email address",
+  "send": "Send code",
+  "pin": "Email code",
+  "verify": "Verify and sign in",
+  "change": "Change email",
+  "resend": "Resend code",
+  "privacy": "How is my email used?",
+  "policy": "We use Supabase to verify your email and manage your account. Your session stays in this tab. Sign out on shared devices. Do not enter health information.",
+  "wait": "Resend in {s} s",
+  "sending": "Sending…",
+  "busy": "Please wait…",
+  "signup": "Sign up for free. We’ll email you a verification code.",
+  "signin": "Enter your account email to receive a sign-in code.",
+  "existing": "I have an account · Sign in",
+  "new": "New here? Create an account",
+  "pending": "Registration is not active yet. You can use FPAIR without an account.",
+  "limit": "Please wait before requesting another code.",
+  "invalid": "This code is invalid or expired. Check it or request a new one.",
+  "failed": "Could not send the code. Check your email and sign-in option.",
+  "offline": "Could not connect. Try again later.",
+  "check": "Check your email",
+  "sent": "Enter the code sent to {email}. Check your spam folder too.",
+  "latest": "Use the latest code.",
+  "success": "Email verified. You can now use FPAIR.",
+  "bye": "Signed out.",
+  "logoutFail": "Sign-out could not be confirmed. Close this tab on shared devices.",
+  "restore": "Could not restore your session. Sign in again.",
+  "sync": "Preferences saved only on this device."
+ },
+ "pt": {
+  "lang": "Idioma",
+  "theme": "Aparência",
+  "auto": "Automático",
+  "light": "Claro",
+  "dark": "Escuro",
+  "welcome": "Boas-vindas",
+  "intro": "Respire com tranquilidade. Conheça seus exames de função pulmonar e pratique antes de chegar ao laboratório.",
+  "about": "O FPAIR oferece orientações, prática guiada e informações para adultos, crianças e famílias.",
+  "tag": "Educação respiratória · Adultos e crianças",
+  "account": "Minha conta FPAIR",
+  "free": "O cadastro é opcional. Os guias são gratuitos.",
+  "join": "Criar conta",
+  "login": "Entrar",
+  "logout": "Sair",
+  "signed": "Sessão iniciada",
+  "direct": "Ir para o FPAIR",
+  "orient": "Do que preciso hoje? →",
+  "spanish": "Os guias e as próximas telas estão em espanhol.",
+  "close": "Fechar",
+  "email": "E-mail",
+  "send": "Enviar código",
+  "pin": "Código do e-mail",
+  "verify": "Verificar e entrar",
+  "change": "Alterar e-mail",
+  "resend": "Reenviar código",
+  "privacy": "Como meu e-mail é usado?",
+  "policy": "Usamos o Supabase para verificar seu e-mail e gerenciar sua conta. A sessão fica nesta aba. Saia ao usar um aparelho compartilhado. Não informe dados de saúde.",
+  "wait": "Reenviar em {s} s",
+  "sending": "Enviando…",
+  "busy": "Aguarde…",
+  "signup": "Cadastre-se grátis. Enviaremos um código de verificação por e-mail.",
+  "signin": "Use o e-mail da sua conta para receber um código de acesso.",
+  "existing": "Já tenho conta · Entrar",
+  "new": "Primeiro acesso · Criar conta",
+  "pending": "O cadastro ainda não está ativo. Você pode acessar o FPAIR sem conta.",
+  "limit": "Aguarde antes de pedir outro código.",
+  "invalid": "O código é inválido ou expirou. Confira ou solicite outro.",
+  "failed": "Não foi possível enviar o código. Confira o e-mail e a opção de acesso.",
+  "offline": "Falha na conexão. Tente mais tarde.",
+  "check": "Confira seu e-mail",
+  "sent": "Digite o código enviado para {email}. Confira também o spam.",
+  "latest": "Use o código mais recente.",
+  "success": "E-mail verificado. Você já pode entrar no FPAIR.",
+  "bye": "Sessão encerrada.",
+  "logoutFail": "Não foi possível confirmar a saída. Feche a aba em aparelhos compartilhados.",
+  "restore": "Não foi possível recuperar a sessão. Entre novamente.",
+  "sync": "Preferências salvas apenas neste aparelho."
+ },
+ "fr": {
+  "lang": "Langue",
+  "theme": "Apparence",
+  "auto": "Automatique",
+  "light": "Clair",
+  "dark": "Sombre",
+  "welcome": "Bienvenue",
+  "intro": "Respirez tranquillement. Découvrez vos examens de la fonction respiratoire et entraînez-vous avant de venir au laboratoire.",
+  "about": "FPAIR propose des conseils de préparation, des exercices guidés et des informations pour les adultes, les enfants et les familles.",
+  "tag": "Éducation respiratoire · Adultes et enfants",
+  "account": "Mon compte FPAIR",
+  "free": "L’inscription est facultative. Les guides sont gratuits.",
+  "join": "Créer un compte",
+  "login": "Se connecter",
+  "logout": "Se déconnecter",
+  "signed": "Connexion réussie",
+  "direct": "Accéder à FPAIR",
+  "orient": "De quoi ai-je besoin ? →",
+  "spanish": "Les guides et les pages suivantes sont en espagnol.",
+  "close": "Fermer",
+  "email": "Adresse courriel",
+  "send": "Envoyer le code",
+  "pin": "Code reçu par courriel",
+  "verify": "Vérifier et se connecter",
+  "change": "Modifier l’adresse",
+  "resend": "Renvoyer le code",
+  "privacy": "Comment mon adresse est-elle utilisée ?",
+  "policy": "Nous utilisons Supabase pour vérifier votre adresse et gérer votre compte. La session reste dans cet onglet. Déconnectez-vous sur les appareils partagés. Ne saisissez aucune donnée de santé.",
+  "wait": "Renvoyer dans {s} s",
+  "sending": "Envoi…",
+  "busy": "Veuillez patienter…",
+  "signup": "Inscrivez-vous gratuitement. Nous vous enverrons un code par courriel.",
+  "signin": "Saisissez l’adresse de votre compte pour recevoir un code de connexion.",
+  "existing": "J’ai un compte · Me connecter",
+  "new": "Première visite · Créer un compte",
+  "pending": "Les inscriptions ne sont pas encore ouvertes. Vous pouvez accéder à FPAIR sans compte.",
+  "limit": "Patientez avant de demander un autre code.",
+  "invalid": "Code incorrect ou expiré. Vérifiez-le ou demandez-en un autre.",
+  "failed": "Envoi impossible. Vérifiez l’adresse et le mode de connexion.",
+  "offline": "Connexion impossible. Réessayez plus tard.",
+  "check": "Consultez vos courriels",
+  "sent": "Saisissez le code envoyé à {email}. Vérifiez aussi les indésirables.",
+  "latest": "Utilisez le dernier code reçu.",
+  "success": "Adresse vérifiée. Vous pouvez accéder à FPAIR.",
+  "bye": "Vous êtes déconnecté.",
+  "logoutFail": "Déconnexion non confirmée. Fermez cet onglet sur un appareil partagé.",
+  "restore": "Session indisponible. Reconnectez-vous.",
+  "sync": "Préférences enregistrées sur cet appareil uniquement."
+ },
+ "ht": {
+  "lang": "Lang",
+  "theme": "Aparans",
+  "auto": "Otomatik",
+  "light": "Klè",
+  "dark": "Fènwa",
+  "welcome": "Byenveni",
+  "intro": "Respire ak kè poze. Aprann sou tès poumon w yo epi pratike anvan w rive nan laboratwa a.",
+  "about": "FPAIR ofri konsèy pou prepare w, egzèsis etap pa etap ak enfòmasyon pou granmoun, timoun ak fanmi yo.",
+  "tag": "Edikasyon sou respirasyon · Granmoun ak timoun",
+  "account": "Kont FPAIR mwen",
+  "free": "Ou pa oblije enskri. Gid yo gratis.",
+  "join": "Kreye yon kont",
+  "login": "Konekte",
+  "logout": "Dekonekte",
+  "signed": "Ou konekte",
+  "direct": "Ale nan FPAIR",
+  "orient": "Kisa mwen bezwen jodi a? →",
+  "spanish": "Gid yo ak paj ki vin apre yo an panyòl.",
+  "close": "Fèmen",
+  "email": "Adrès imel",
+  "send": "Voye kòd la",
+  "pin": "Kòd ou resevwa nan imel la",
+  "verify": "Verifye epi konekte",
+  "change": "Chanje adrès imel",
+  "resend": "Voye kòd la ankò",
+  "privacy": "Kijan nou sèvi ak adrès imel mwen?",
+  "policy": "Nou itilize Supabase pou verifye imel ou epi jere kont ou. Sesyon an rete nan onglet sa a. Dekonekte sou aparèy lòt moun itilize tou. Pa antre enfòmasyon sou sante w.",
+  "wait": "Voye ankò nan {s} s",
+  "sending": "Ap voye…",
+  "busy": "Tanpri tann…",
+  "signup": "Enskri gratis. N ap voye yon kòd verifikasyon nan imel ou.",
+  "signin": "Antre adrès imel kont ou pou resevwa yon kòd pou konekte.",
+  "existing": "Mwen gen yon kont · Konekte",
+  "new": "Premye vizit · Kreye yon kont",
+  "pending": "Enskripsyon poko louvri. Ou ka itilize FPAIR san kont.",
+  "limit": "Tann yon ti moman anvan w mande yon lòt kòd.",
+  "invalid": "Kòd la pa bon oswa li ekspire. Verifye li oswa mande yon lòt.",
+  "failed": "Nou pa t ka voye kòd la. Verifye adrès imel la ak fason ou chwazi pou konekte a.",
+  "offline": "Nou pa ka konekte. Eseye ankò pita.",
+  "check": "Tcheke imel ou",
+  "sent": "Antre kòd nou voye bay {email}. Tcheke dosye spam nan tou.",
+  "latest": "Sèvi ak dènye kòd la.",
+  "success": "Imel ou verifye. Ou ka antre nan FPAIR.",
+  "bye": "Ou dekonekte.",
+  "logoutFail": "Nou pa ka konfime ou dekonekte. Fèmen onglet la si w pataje aparèy la.",
+  "restore": "Nou pa t ka retabli sesyon an. Konekte ankò.",
+  "sync": "Preferans ou yo anrejistre sou aparèy sa a sèlman."
+ }
+};
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
@@ -147,8 +423,51 @@ async function provider(){
   return authPromise;
 }
 const dialog=$('access');
+const pref=window.FpairPreferences;
+const T=k=>messages[pref.lng][k]??messages.es[k];
+let activeId='',changes=0,queue=Promise.resolve();
+function paint(){
+ document.documentElement.lang=pref.lng;
+ document.title=T('welcome')+' · FPAIR';
+ $('lang').value=pref.lng;$('theme').value=pref.mode;
+ for(const [id,k] of Object.entries({title:'welcome',dialogTitle:'account',welcome:'signed',mailLabel:'email',pinLabel:'pin'}))$(id).textContent=T(k);
+ for(const key of 'intro about tag account free join login logout direct orient auto light dark send verify change resend privacy policy spanish'.split(' '))$(key).textContent=T(key);
+ $('lang').setAttribute('aria-label',T('lang'));$('theme').setAttribute('aria-label',T('theme'));
+ $('close').setAttribute('aria-label',T('close'));$('pin').title=T('pin');
+ $('notice').textContent='';
+}
+function save(){
+ if(!activeId)return;
+ const id=activeId,version=++changes;
+ queue=queue.then(async()=>{
+   if(id!==activeId||version!==changes)return;
+   try{
+    const client=await provider();
+    if(id!==activeId)return;
+    const {error}=await client.updateUser({data:{fpair_language:pref.lng,fpair_theme:pref.mode}});
+    if(error)throw error;
+   }catch{if(id===activeId)$('notice').textContent=T('sync')}
+ });
+}
+function userPrefs(user,returning){
+ activeId=user?.id||'';
+ if(!activeId)return;
+ const m=user.user_metadata||{};
+ if(returning && sessionStorage.getItem('fpair-ui-owner')===activeId){
+   if(m.fpair_language!==pref.lng||m.fpair_theme!==pref.mode)save();
+   return;
+ }
+ try{sessionStorage.setItem('fpair-ui-owner',activeId)}catch{}
+ if(m.fpair_language||m.fpair_theme)pref.set(m.fpair_language,m.fpair_theme);
+ else save();
+}
+window.addEventListener('fpair:changed',paint);
+$('lang').onchange=()=>{pref.set($('lang').value,null);save()};
+$('theme').onchange=()=>{pref.set(null,$('theme').value);save()};
+paint();
 let signup=true,working=false,challenge=false,address='',until=0,timer;
-function showUser(user){
+function showUser(user,returning=false){
+  userPrefs(user,returning);
   $('guest').hidden=!!user;
   $('member').hidden=!user;
   $('identity').textContent=user?.email||'';
@@ -159,33 +478,33 @@ function note(text,bad=false){
 }
 function clock(){
   const left=Math.max(0,Math.ceil((until-Date.now())/1000));
-  $('resend').textContent=left?'Reenviar en '+left+' s':'Reenviar código';
+  $('resend').textContent=left?T('wait').replace('{s}',left):T('resend');
   $('resend').disabled=working||!!left;
   if(!left)clearInterval(timer);
 }
 function lock(flag){
   working=flag;
   for(const id of ['send','email','verify','pin','change','switch','close'])$(id).disabled=flag;
-  $('send').textContent=flag?'Enviando…':'Enviar código';
-  $('verify').textContent=flag?'Un momento…':'Verificar y entrar';
+  $('send').textContent=flag?T('sending'):T('send');
+  $('verify').textContent=flag?T('busy'):T('verify');
   clock();
 }
 function start(create){
   signup=create;challenge=false;
-  $('heading').textContent=signup?'Crear cuenta':'Iniciar sesión';
-  $('description').textContent=signup?'Regístrate gratis con tu correo. Te enviaremos un código para verificarlo.':'Usa el correo de tu cuenta para recibir un código de acceso.';
-  $('switch').textContent=signup?'Ya tengo cuenta · Iniciar sesión':'Soy nuevo · Crear cuenta';
+  $('heading').textContent=signup?T('join'):T('login');
+  $('description').textContent=signup?T('signup'):T('signin');
+  $('switch').textContent=signup?T('existing'):T('new');
   $('switch').hidden=false;$('emailForm').hidden=false;$('codeForm').hidden=true;
   $('pin').value='';$('notice').textContent='';
-  note(ready?'':'Registro pendiente de activación. Puedes entrar a FPAIR sin cuenta.',!ready);
+  note(ready?'':T('pending'),!ready);
   $('send').disabled=$('email').disabled=!ready;
   if(!dialog.open)dialog.showModal();
   if(ready)$('email').focus();
 }
 function problem(error,checking){
-  if(error?.status===429)return 'Espera un momento antes de solicitar otro código.';
-  if(error?.status>=400&&error.status<500)return checking?'El código no es válido o ya venció. Revísalo o pide otro.':'No se pudo enviar el código. Revisa el correo y la opción de acceso.';
-  return 'No pudimos conectar con el servicio de cuentas. Inténtalo de nuevo más tarde.';
+  if(error?.status===429)return T('limit');
+  if(error?.status>=400&&error.status<500)return checking?T('invalid'):T('failed');
+  return T('offline');
 }
 async function send(again=false){
   if(!ready||working||(again&&Date.now()<until))return;
@@ -193,13 +512,13 @@ async function send(again=false){
   lock(true);note('');
   try{
     const api=await provider();
-    const {error}=await api.signInWithOtp({email:address,options:{shouldCreateUser:signup}});
+    const {error}=await api.signInWithOtp({email:address,options:{shouldCreateUser:signup,...(signup?{data:{fpair_language:pref.lng,fpair_theme:pref.mode}}:{})}});
     if(error)throw error;
-    challenge=true;$('heading').textContent='Revisa tu correo';
-    $('description').textContent='Ingresa el código enviado a '+address+'. Revisa también la carpeta de spam.';
+    challenge=true;$('heading').textContent=T('check');
+    $('description').textContent=T('sent').replace('{email}',()=>address);
     $('emailForm').hidden=$('switch').hidden=true;$('codeForm').hidden=false;$('pin').value='';
     until=Date.now()+60000;clearInterval(timer);timer=setInterval(clock,1000);
-    if(again)note('Solicitaste un código nuevo. Usa el más reciente.');
+    if(again)note(T('latest'));
   }catch(e){note(problem(e,false),true)}
   finally{lock(false);$(challenge?'pin':'email').focus()}
 }
@@ -218,7 +537,7 @@ $('codeForm').onsubmit=async e=>{
     if(error)throw error;
     if(!data?.session||!data?.user?.email)throw new Error('session');
     showUser(data.user);dialog.close();
-    $('notice').textContent='Correo verificado. Ya puedes entrar a FPAIR.';
+    $('notice').textContent=T('success');
   }catch(err){note(problem(err,true),true)}
   finally{lock(false);if(dialog.open)$('pin').focus();else $('logout').focus()}
 };
@@ -230,8 +549,8 @@ $('logout').onclick=async()=>{
   try{
     const api=await provider();const {error}=await api.signOut({scope:'local'});
     if(error)throw error;
-    showUser(null);$('notice').textContent='Sesión cerrada.';$('login').focus();
-  }catch{$('notice').textContent='No se pudo confirmar el cierre. Cierra esta pestaña si compartes el equipo.'}
+    showUser(null);$('notice').textContent=T('bye');$('login').focus();
+  }catch{$('notice').textContent=T('logoutFail')}
   finally{$('logout').disabled=false}
 };
 async function restore(){
@@ -240,11 +559,11 @@ async function restore(){
     if(!sessionStorage.getItem('fpair-account-v1')){showUser(null);return}
     const api=await provider();const {data,error}=await api.getUser();
     if(error)throw error;
-    showUser(data.user);
-  }catch{showUser(null);$('notice').textContent='No se pudo recuperar tu sesión. Vuelve a iniciar sesión.'}
+    showUser(data.user,true);
+  }catch{showUser(null);$('notice').textContent=T('restore')}
 }
 window.addEventListener('pageshow',restore);
 })();
+
 </script>
-</body>
-</html>
+</body></html>
