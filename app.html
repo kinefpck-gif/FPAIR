@@ -22,6 +22,7 @@
 <meta name="application-name" content="FPAIR">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow">
+<script src="fpair-preferences.js"></script>
 <title>FPAIR — Educación y entrenamiento respiratorio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8814,6 +8815,7 @@ function applyTheme(theme) {
 
 
 function initializeTheme() {
+  if(window.FpairPreferences){FpairPreferences.apply();return}
 
   const saved =
     storage.get(
@@ -8861,6 +8863,7 @@ if (themeToggle) themeToggle.addEventListener(
         : "dark";
 
 
+    window.FpairPreferences?.set(null,newTheme);
     applyTheme(
       newTheme
     );
