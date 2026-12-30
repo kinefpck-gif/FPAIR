@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0E8A82">
 <meta name="description" content="FPAIR — Orientación para pacientes, familiares y usuarios de pruebas de función pulmonar.">
 
+<script src="fpair-preferences.js"></script>
 <title>¿Qué necesito hoy? | FPAIR</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2048,7 +2049,7 @@ const systemDark =
   window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 setTheme(
-  savedTheme ||
+  window.FpairPreferences?.apply() || savedTheme ||
   (systemDark ? "dark" : "light")
 );
 
@@ -2059,6 +2060,7 @@ document
     const dark =
       document.documentElement.classList.contains("dark");
 
+    window.FpairPreferences?.set(null,dark?'light':'dark');
     setTheme(
       dark ? "light" : "dark"
     );
